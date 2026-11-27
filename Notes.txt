@@ -11,6 +11,11 @@ role -> res.send 1 se zyada nahi aasakte
 2) npm i express 
 3) npx nodemon 
 
+Frontend se data 3 forms main aasakta hain ->
+body -> Jab body main aata hain data tab params ka use hota hain.
+params -> Sab methods main params ka use kar sakte hain. get, post, put, patch, delete
+query
+
 ***) CRUD with Postman 
 Postman -> Yaha Postman Frontend hain. 
 Data postman ke through send hoga.
@@ -69,6 +74,54 @@ app.listen(3000, ()=>{
 
 
 ----------------------------------------------------------------------------------------------------
+*) put -> Update 
+const express = require("express")
+const app = express()
+app.use(express.json())
+
+let users = []
+
+// get -> Read
+app.get("/", (req, res)=>{
+    // res.send("Your on Landing Page ....")
+    res.send(users)
+})
+
+// post -> Create 
+app.post("/create", (req, res)=>{
+    let body = req.body
+    users.push(body)
+    // res.send(body) // Try this on Postman 
+    res.send("User Saved Successfully")
+})
+
+// put -> Update - put pura object badal dega
+app.put("/update/:id", (req, res)=>{
+    let {id} = req.params
+    let {name} = req.body
+    let {age} = req.body
+    let updatedusers = users.map((val)=>val.id === id ? {...val, name, age} : val) 
+    users = updatedusers
+    res.send("Updated Sucessfully.")
+})
+
+
+// Delete
+app.delete("/delete/:id", (req, res)=>{
+    let {id} = req.params // params main data String main aata hain 
+    let newUserData = users.filter((val)=>val.id != id) // Jis user ki id same hogi usko chorr kar baaki sab send kardo. 
+    users = newUserData 
+    res.send(users)
+})
+
+app.listen(3000, ()=>{
+    console.log("Server is running on port 3000");
+    
+})
+
+
+----------------------------------------------------------------------------------------------------
+
 *) Delete -> Delete
 
 const express = require("express")
@@ -93,7 +146,7 @@ app.post("/create", (req, res)=>{
 
 // Delete
 app.delete("/delete/:id", (req, res)=>{
-    let {id} = req.params
+    let {id} = req.params // params main data String main aata hain 
     let newUserData = users.filter((val)=>val.id != id) // Jis user ki id same hogi usko chorr kar baaki sab send kardo. 
     users = newUserData 
     res.send(users)
@@ -103,3 +156,5 @@ app.listen(3000, ()=>{
     console.log("Server is running on port 3000");
     
 })
+
+In Postman Url -> http://localhost:3000/delete/1 -> 1 is a dynamic value

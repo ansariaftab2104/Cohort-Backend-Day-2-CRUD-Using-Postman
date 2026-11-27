@@ -18,9 +18,20 @@ app.post("/create", (req, res)=>{
     res.send("User Saved Successfully")
 })
 
+// put -> Update - put pura object badal dega
+app.put("/update/:id", (req, res)=>{
+    let {id} = req.params
+    let {name} = req.body
+    let {age} = req.body
+    let updatedusers = users.map((val)=>val.id === id ? {...val, name, age} : val) 
+    users = updatedusers
+    res.send("Updated Sucessfully.")
+})
+
+
 // Delete
 app.delete("/delete/:id", (req, res)=>{
-    let {id} = req.params
+    let {id} = req.params // params main data String main aata hain 
     let newUserData = users.filter((val)=>val.id != id) // Jis user ki id same hogi usko chorr kar baaki sab send kardo. 
     users = newUserData 
     res.send(users)
