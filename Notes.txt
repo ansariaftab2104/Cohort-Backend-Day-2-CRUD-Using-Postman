@@ -1,0 +1,68 @@
+CRUD OPERATION :-  
+C - Create -> post 
+R - Read -> get
+U - Update -> put / patch 
+D - Delete -> delete
+
+role -> res.send 1 se zyada nahi aasakte 
+
+3 Default Teminal Commans ->
+1) npm init -y
+2) npm i express 
+3) npx nodemon 
+
+***) CRUD with Postman 
+Postman -> Yaha Postman Frontend hain. 
+Data postman ke through send hoga.
+
+----------------------------------------------------------------------------------------------------
+
+*) Read - > get 
+
+Code -
+
+const express = require("express")
+const app = express()
+app.use(express.json())
+
+let users = []
+
+// get -> Read
+app.get("/", (req, res)=>{
+    // res.send("Your on Landing Page ....")
+    res.send(users)
+})
+
+app.listen(3000, ()=>{
+    console.log("Server is running on port 3000");
+    
+})
+
+----------------------------------------------------------------------------------------------------
+
+*) post -> Create 
+
+const express = require("express")
+const app = express()
+app.use(express.json())
+
+let users = []
+
+// get -> Read
+app.get("/", (req, res)=>{
+    // res.send("Your on Landing Page ....")
+    res.send(users)
+})
+
+// post -> Create 
+app.post("/create", (req, res)=>{
+    let body = req.body
+    users.push(body)
+    // res.send(body) // Try this on Postman 
+    res.send("User saved Successfully")
+})
+
+app.listen(3000, ()=>{
+    console.log("Server is running on port 3000");
+    
+})
